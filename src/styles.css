@@ -1,5 +1,7 @@
 :root{
+  /* Dark theme (default) */
   --bg: #0f172a;      /* slate-900 */
+  --bg-accent: #172554; /* indigo-950 */
   --panel: #0b1220;   /* darker slate */
   --card: #111827;    /* gray-900 */
   --text: #e5e7eb;    /* gray-200 */
@@ -8,6 +10,35 @@
   --success: #10b981; /* emerald-500 */
   --danger: #ef4444;  /* red-500 */
   --ring: #38bdf8;    /* sky-400 */
+
+  /* Controls */
+  --button-bg: #111827;
+  --button-bg-hover: #0b1220;
+  --control-bg: #0b1220;
+  --kbd-bg: #0b1220;
+  --cardFrontTop: #0b1220;
+  --cardFrontBottom: #0f172a;
+}
+
+/* Light theme overrides */
+:root[data-theme="light"]{
+  --bg: #f8fafc;          /* slate-50 */
+  --bg-accent: #bfdbfe;   /* sky-200 */
+  --panel: #ffffff;
+  --card: #ffffff;
+  --text: #0f172a;        /* slate-900 */
+  --muted: #475569;       /* slate-600 */
+  --accent: #0ea5e9;      /* sky-500 */
+  --success: #059669;     /* emerald-600 */
+  --danger: #dc2626;      /* red-600 */
+  --ring: #0284c7;        /* sky-600 */
+
+  --button-bg: #f1f5f9;        /* slate-100 */
+  --button-bg-hover: #e2e8f0;  /* slate-200 */
+  --control-bg: #ffffff;
+  --kbd-bg: #e2e8f0;          /* slate-200 */
+  --cardFrontTop: #e2e8f0;    /* slate-200 */
+  --cardFrontBottom: #f8fafc; /* slate-50 */
 }
 
 * { box-sizing: border-box; }
@@ -19,7 +50,7 @@ html, body, #root {
 body{
   margin: 0;
   font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, 'Apple Color Emoji', 'Segoe UI Emoji';
-  background: radial-gradient(1200px 800px at 20% -10%, #172554 0%, var(--bg) 45%) no-repeat fixed;
+  background: radial-gradient(1200px 800px at 20% -10%, var(--bg-accent) 0%, var(--bg) 45%) no-repeat fixed;
   color: var(--text);
 }
 
@@ -80,7 +111,7 @@ button, .btn{
   justify-content: center;
   gap: 8px;
   padding: 10px 14px;
-  background: #111827;
+  background: var(--button-bg);
   color: var(--text);
   border: 1px solid rgba(148,163,184,0.25);
   border-radius: 10px;
@@ -89,13 +120,13 @@ button, .btn{
   transition: transform .05s ease, background .2s ease;
 }
 
-button:hover, .btn:hover{ background: #0b1220; }
+button:hover, .btn:hover{ background: var(--button-bg-hover); }
 button:active, .btn:active{ transform: translateY(1px); }
 button:focus-visible, .btn:focus-visible{ outline: 3px solid var(--ring); outline-offset: 2px; }
 
 .select{
   padding: 10px 12px;
-  background: #0b1220;
+  background: var(--control-bg);
   border: 1px solid rgba(148,163,184,0.25);
   color: var(--text);
   border-radius: 10px;
@@ -144,7 +175,7 @@ button:focus-visible, .btn:focus-visible{ outline: 3px solid var(--ring); outlin
 }
 
 .cardFront{
-  background: linear-gradient(180deg, #0b1220, #0f172a);
+  background: linear-gradient(180deg, var(--cardFrontTop), var(--cardFrontBottom));
 }
 
 .cardBack{
@@ -169,7 +200,7 @@ button:focus-visible, .btn:focus-visible{ outline: 3px solid var(--ring); outlin
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
   font-size: .95em;
   border: 1px solid rgba(148,163,184,0.35);
-  background: #0b1220;
+  background: var(--kbd-bg);
   padding: 2px 6px;
   border-radius: 6px;
   color: #cbd5e1;

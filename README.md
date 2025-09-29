@@ -1,4 +1,4 @@
-# Baby Reveal Memory Game (Vite + React)
+# Memory Game (Vite + React)
 
 A simple, sweet memory game your in‑laws can play. When they win, a confetti celebration pops and your custom message reveals the baby's gender.
 
@@ -37,7 +37,7 @@ VITE_REVEAL_COLOR="#ff69b4"
 - Click or use the keyboard to flip cards and find all pairs.
 - Moves and time are shown below the board.
 - When all pairs are matched, your reveal message appears with confetti.
-- Press **R** to restart, or use the **Restart** button. You can also change **Difficulty** before a round.
+- Press **R** to restart, or use the **Restart** button.
 
 ## Accessible by design
 
@@ -50,6 +50,11 @@ VITE_REVEAL_COLOR="#ff69b4"
 - Edit `src/styles.css` for colors/spacing.
 - Change the emoji set in `src/game/MemoryGame.jsx` (`BASE_EMOJIS`).
 - Update the title text in `src/App.jsx`.
+
+## Light/Dark theme
+
+- Click the “Theme: …” button in the header to toggle light/dark.
+- The app remembers your preference and follows your OS default on first visit.
 
 ## Build for sharing (optional)
 

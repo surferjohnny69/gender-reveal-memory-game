@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState } from 'react'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
 import MemoryGame from './game/MemoryGame.jsx'
 import Modal from './components/Modal.jsx'
 import { celebrate } from './components/Confetti.js'
@@ -8,12 +8,24 @@ const REVEAL_SUBTEXT = import.meta.env.VITE_REVEAL_SUBTEXT || "Finish the game t
 const REVEAL_COLOR = import.meta.env.VITE_REVEAL_COLOR || "#7c3aed" // violet
 
 export default function App(){
+  // Theme: light/dark with persistence and OS default
+  const [theme, setTheme] = useState(() => {
+    const saved = typeof window !== 'undefined' ? localStorage.getItem('theme') : null
+    if(saved === 'light' || saved === 'dark') return saved
+    const prefersDark = typeof window !== 'undefined' && window.matchMedia?.('(prefers-color-scheme: dark)').matches
+    return prefersDark ? 'dark' : 'light'
+  })
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme)
+    try { localStorage.setItem('theme', theme) } catch {}
+  }, [theme])
   const [won, setWon] = useState(false)
   const [moves, setMoves] = useState(0)
   const [time, setTime] = useState(0)
   const timerRef = useRef(null)
   const [started, setStarted] = useState(false)
-  const [pairs, setPairs] = useState(6) // difficulty: number of pairs
+  const FIXED_PAIRS = 8 // lock difficulty to 8 pairs (medium)
   const [resetKey, setResetKey] = useState(0) // forces fresh board on restart
 
   const revealColors = useMemo(() => {
@@ -57,10 +69,20 @@ export default function App(){
   return (
     <div className="container">
       <header className="header">
-        <div className="title">Baby Reveal Memory Game</div>
-        <div className="revealBanner" aria-hidden="true">
-          <span className="badge">Reveal Armed</span>
-          <span className="subtle">Win to unlock the surprise 🎁</span>
+        <div className="title">Memory Game</div>
+        <div style={{display:'flex', alignItems:'center', gap: 10}}>
+          <button
+            onClick={() => setTheme(t => t === 'dark' ? 'light' : 'dark')}
+            aria-label="Toggle color theme"
+            aria-pressed={theme === 'dark'}
+            title={`Switch to ${theme === 'dark' ? 'Light' : 'Dark'} mode`}
+          >
+            Theme: {theme === 'dark' ? 'Dark' : 'Light'}
+          </button>
+          <div className="revealBanner" aria-hidden="true">
+            <span className="badge">Reveal Armed</span>
+            <span className="subtle">Win to unlock the surprise 🎁</span>
+          </div>
         </div>
       </header>
 
@@ -71,29 +93,15 @@ export default function App(){
         </p>
 
         <div className="controls" role="toolbar" aria-label="Game controls">
-          <label>
-            <span className="subtle" style={{marginRight: 8}}>Difficulty:</span>
-            <select
-              className="select"
-              value={pairs}
-              onChange={e => setPairs(parseInt(e.target.value))}
-              aria-label="Select difficulty"
-              disabled={started && !won}
-            >
-              <option value={6}>Easy (6 pairs)</option>
-              <option value={8}>Medium (8 pairs)</option>
-              <option value={10}>Challenging (10 pairs)</option>
-            </select>
-          </label>
           <button onClick={() => { resetAll(); }} aria-label="Restart game">Restart</button>
         </div>
 
         <MemoryGame
-          pairs={pairs}
+          pairs={FIXED_PAIRS}
           onFirstFlip={() => { if(!started){ setStarted(true); startTimer(); } }}
           onMove={() => setMoves(m => m + 1)}
           onWin={onWin}
-          key={`${pairs}-${resetKey}`} // only reset on difficulty change or explicit restart
+          key={`${FIXED_PAIRS}-${resetKey}`} // fresh board on restart
         />
 
         <div className="statusbar" aria-live="polite">
