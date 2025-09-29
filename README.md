@@ -68,12 +68,12 @@ Then deploy the `dist/` folder to any static host.
 ## Deploy to GitHub Pages
 
 - The project is preconfigured for Pages:
-  - `vite.config.js:6` sets `base: '/gender-reveal-memory-game/'`.
+  - `vite.config.js` sets `base: '/memory-game/'`.
   - Workflow at `.github/workflows/deploy.yml` builds and deploys.
 - Steps to publish:
   - Push changes to `main` (or `master`).
   - In GitHub, open Settings → Pages and ensure Source is “GitHub Actions”.
   - The “Deploy to GitHub Pages” workflow will run and publish the site.
 - Your site URL:
-  - `https://surferjohnny69.github.io/gender-reveal-memory-game/`
-  - If you fork/rename the repo, update `vite.config.js:6` to match the new repo name.
+  - `https://surferjohnny69.github.io/memory-game/`
+  - If you fork/rename the repo, update `vite.config.js` to match the new repo name.
