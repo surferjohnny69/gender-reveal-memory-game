@@ -4,7 +4,7 @@ import Modal from './components/Modal.jsx'
 import { celebrate } from './components/Confetti.js'
 
 const REVEAL_HEADLINE = import.meta.env.VITE_REVEAL_HEADLINE || "It's a Baby Girl!"
-const REVEAL_SUBTEXT = import.meta.env.VITE_REVEAL_SUBTEXT || "Finish the game to find out the gender."
+const REVEAL_SUBTEXT = import.meta.env.VITE_REVEAL_SUBTEXT || "Finish the game to reveal the surprise."
 const REVEAL_COLOR = import.meta.env.VITE_REVEAL_COLOR || "#7c3aed" // violet
 
 export default function App(){

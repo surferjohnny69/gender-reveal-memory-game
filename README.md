@@ -1,6 +1,6 @@
 # Memory Game (Vite + React)
 
-A simple, sweet memory game your in‑laws can play. When they win, a confetti celebration pops and your custom message reveals the baby's gender.
+A simple, sweet memory game your friends and family can play. When they win, a confetti celebration pops and your custom message reveals a surprise.
 
 ## Quick start
 
@@ -19,18 +19,13 @@ A simple, sweet memory game your in‑laws can play. When they win, a confetti c
 Create a file named **`.env.local`** in the project root with your custom text/colors. Examples:
 
 ```env
-# Example: Girl
-VITE_REVEAL_HEADLINE="It's a Girl!"
-VITE_REVEAL_SUBTEXT="Baby arriving Spring 2026 💕"
-VITE_REVEAL_COLOR="#ff69b4"
-
-# Example: Boy
-# VITE_REVEAL_HEADLINE="It's a Boy!"
-# VITE_REVEAL_SUBTEXT="Baby arriving Spring 2026 💙"
-# VITE_REVEAL_COLOR="#60a5fa"
+# Example
+VITE_REVEAL_HEADLINE="Surprise!"
+VITE_REVEAL_SUBTEXT="Finish the game to reveal it 🎉"
+VITE_REVEAL_COLOR="#7c3aed"  # accent color for confetti and UI
 ```
 
-> The app will automatically tint confetti pink if the headline contains **"Girl"** and blue if it contains **"Boy"**. Otherwise it uses `VITE_REVEAL_COLOR` (default violet).
+> The app uses `VITE_REVEAL_COLOR` (default violet) for the celebration accent.
 
 ## How to play
 
